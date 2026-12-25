@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "ravagerdisc",
+  "version": "${version}",
+  "name": "Ravager Disc",
+  "description": "A throwable ricocheting disc that summons Ravagers.",
+  "authors": ["NotHeartYT", "Anddee (original mod)"],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/ravagerdisc/icon.png",
+  "environment": "*",
+  "entrypoints": { "main": ["com.notheartyt.ravagerdisc.RavagerDiscMod"] },
+  "mixins": ["ravagerdisc.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

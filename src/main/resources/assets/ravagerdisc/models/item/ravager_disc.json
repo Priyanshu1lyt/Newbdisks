@@ -1,0 +1,6 @@
+{
+  "parent": "ravagerdisc:item/disc_base",
+  "textures": {
+    "layer0": "ravagerdisc:item/ravager_disc"
+  }
+}

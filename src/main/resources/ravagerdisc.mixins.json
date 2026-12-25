@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.notheartyt.ravagerdisc.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["DisplayAccessor", "ItemDisplayAccessor", "EntityMixin", "LivingEntityMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

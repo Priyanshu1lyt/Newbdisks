@@ -1,0 +1,31 @@
+name: Build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: current
+      - name: Restore textures
+        run: |
+          dir=src/main/resources/assets/ravagerdisc
+          mkdir -p $dir/textures/item
+          base64 -d textures-b64/ravager_disc.png.b64 > $dir/textures/item/ravager_disc.png
+          cp $dir/textures/item/ravager_disc.png $dir/icon.png
+          echo "65642433f5f319253e6f1a36e34ac9c7466fbdb369c55492263b3826cfe8bcfb  $dir/textures/item/ravager_disc.png" | sha256sum -c
+      - name: Build
+        run: gradle build --no-daemon --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ravagerdisc
+          path: build/libs/*.jar
